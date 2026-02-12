@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GGPAY - Admin Panel Dashboard</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container { max-width: 1600px; margin: 0 auto; padding: 2rem; }
+
+        /* LOGIN PAGE */
+        .login-container {
+            max-width: 450px;
+            margin: 10rem auto;
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .login-container h1 {
+            color: #667eea;
+            text-align: center;
+            margin-bottom: 0.5rem;
+            font-size: 2rem;
+        }
+
+        .login-subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 2rem;
+            font-size: 0.9rem;
+        }
+
+        .input-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .error-message {
+            background: #fee2e2;
+            color: #991b1b;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            display: none;
+        }
+
+        /* DASHBOARD PAGE */
+        .hidden { display: none !important; }
+
+        .header {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h1 {
+            color: #667eea;
+            font-size: 2rem;
+        }
+
+        .header-info {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .btn-logout {
+            background: #ef4444;
+            color: white;
+            padding: 0.7rem 1.5rem;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.15);
+        }
+
+        .stat-card h3 {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .stat-card .number {
+            font-size: 3rem;
+            font-weight: 900;
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-card .change {
+            font-size: 0.85rem;
+            color: #10b981;
+            font-weight: 600;
+        }
+
+        .transactions-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .transactions-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .transactions-header h2 {
+            color: #333;
+            font-size: 1.5rem;
+        }
+
+        .btn-refresh {
+            background: #667eea;
+            color: white;
+            padding: 0.7rem 1.5rem;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .filters {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 0.7rem 1.5rem;
+            border: 2px solid #e5e7eb;
+            background: white;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .filter-btn.active {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 0.5rem;
+        }
+
+        thead tr {
+            background: #f8f9fa;
+        }
+
+        th {
+            padding: 1rem;
+            text-align: left;
+            font-weight: 700;
+            color: #667eea;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+        }
+
+        tbody tr {
+            background: #f9fafb;
+            transition: all 0.3s;
+        }
+
+        tbody tr:hover {
+            background: #f3f4f6;
+            transform: scale(1.01);
+        }
+
+        td {
+            padding: 1.2rem 1rem;
+            border-top: 1px solid #e5e7eb;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        td:first-child { border-left: 1px solid #e5e7eb; border-radius: 10px 0 0 10px; }
+        td:last-child { border-right: 1px solid #e5e7eb; border-radius: 0 10px 10px 0; }
+
+        .status-badge {
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            display: inline-block;
+        }
+
+        .status-pending { background: #fef3c7; color: #92400e; }
+        .status-success { background: #d1fae5; color: #065f46; }
+        .status-failed { background: #fee2e2; color: #991b1b; }
+
+        .action-buttons {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+        }
+
+        .btn-view { background: #667eea; color: white; }
+        .btn-approve { background: #10b981; color: white; }
+        .btn-reject { background: #ef4444; color: white; }
+
+        .btn:hover { transform: translateY(-2px); opacity: 0.9; }
+
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: #9ca3af;
+        }
+
+        .empty-state-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 3rem;
+            color: #667eea;
+            font-size: 1.1rem;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-overlay.active { display: flex; }
+
+        .modal {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal h3 {
+            color: #667eea;
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        .modal-close {
+            float: right;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #999;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 1rem 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .detail-label {
+            font-weight: 600;
+            color: #666;
+        }
+
+        .detail-value {
+            color: #333;
+        }
+
+        .proof-image {
+            width: 100%;
+            max-width: 400px;
+            border-radius: 10px;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- LOGIN PAGE -->
+    <div id="loginPage">
+        <div class="login-container">
+            <h1>🔐 GGPAY Admin</h1>
+            <p class="login-subtitle">Panel Administrator - Login untuk melanjutkan</p>
+
+            <div id="errorMessage" class="error-message"></div>
+
+            <div class="input-group">
+                <label>Username</label>
+                <input type="text" id="loginUsername" placeholder="Masukkan username" autocomplete="username">
+            </div>
+
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" id="loginPassword" placeholder="Masukkan password" autocomplete="current-password">
+            </div>
+
+            <button class="btn-login" onclick="handleLogin()">
+                Login ke Dashboard
+            </button>
+        </div>
+    </div>
+
+    <!-- DASHBOARD PAGE -->
+    <div id="dashboardPage" class="hidden">
+        <div class="container">
+            <!-- Header -->
+            <div class="header">
+                <div>
+                    <h1>GGPAY Admin Dashboard</h1>
+                    <p style="color: #666;">Selamat datang, <strong id="adminName">Admin</strong></p>
+                </div>
+                <div class="header-info">
+                    <span id="currentTime" style="color: #666;"></span>
+                    <button class="btn-logout" onclick="handleLogout()">Logout</button>
+                </div>
+            </div>
+
+            <!-- Statistics -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Total Transaksi</h3>
+                    <div class="number" id="totalTransactions">0</div>
+                    <div class="change">Semua waktu</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Pending</h3>
+                    <div class="number" id="pendingCount" style="color: #f59e0b;">0</div>
+                    <div class="change">Menunggu konfirmasi</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Success</h3>
+                    <div class="number" id="successCount" style="color: #10b981;">0</div>
+                    <div class="change">Berhasil diproses</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Failed</h3>
+                    <div class="number" id="failedCount" style="color: #ef4444;">0</div>
+                    <div class="change">Ditolak/Gagal</div>
+                </div>
+            </div>
+
+            <!-- Transactions Table -->
+            <div class="transactions-container">
+                <div class="transactions-header">
+                    <h2>📋 Daftar Transaksi</h2>
+                    <button class="btn-refresh" onclick="loadTransactions()">
+                        🔄 Refresh
+                    </button>
+                </div>
+
+                <div class="filters">
+                    <button class="filter-btn active" onclick="filterTransactions('all')">Semua</button>
+                    <button class="filter-btn" onclick="filterTransactions('pending')">Pending</button>
+                    <button class="filter-btn" onclick="filterTransactions('success')">Success</button>
+                    <button class="filter-btn" onclick="filterTransactions('failed')">Failed</button>
+                </div>
+
+                <div style="overflow-x: auto;">
+                    <table id="transactionsTable">
+                        <thead>
+                            <tr>
+                                <th>Transaction ID</th>
+                                <th>Game</th>
+                                <th>Item</th>
+                                <th>WhatsApp</th>
+                                <th>Harga</th>
+                                <th>Status</th>
+                                <th>Tanggal</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="transactionsBody">
+                            <tr>
+                                <td colspan="8" class="loading">⏳ Loading data...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Detail -->
+    <div id="modalOverlay" class="modal-overlay">
+        <div class="modal">
+            <span class="modal-close" onclick="closeModal()">&times;</span>
+            <h3>Detail Transaksi</h3>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE_URL = 'https://www.your-domain.com/api';  // ⚠️ GANTI dengan domain Anda!
+
+        let allTransactions = [];
+        let currentFilter = 'all';
+
+        // Update time
+        function updateTime() {
+            const now = new Date();
+            const timeStr = now.toLocaleString('id-ID', { 
+                day: 'numeric', 
+                month: 'short', 
+                year: 'numeric',
+                hour: '2-digit', 
+                minute: '2-digit' 
+            });
+            const timeEl = document.getElementById('currentTime');
+            if (timeEl) timeEl.textContent = timeStr;
+        }
+        setInterval(updateTime, 1000);
+
+        // Login Handler
+        async function handleLogin() {
+            const username = document.getElementById('loginUsername').value.trim();
+            const password = document.getElementById('loginPassword').value;
+            const errorEl = document.getElementById('errorMessage');
+
+            errorEl.style.display = 'none';
+
+            if (!username || !password) {
+                errorEl.textContent = 'Username dan password harus diisi!';
+                errorEl.style.display = 'block';
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/api_login.php`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password })
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    localStorage.setItem('adminToken', result.data.token);
+                    localStorage.setItem('adminUsername', result.data.username);
+                    showDashboard();
+                    loadTransactions();
+                } else {
+                    errorEl.textContent = result.message || 'Login gagal! Periksa username dan password.';
+                    errorEl.style.display = 'block';
+                }
+            } catch (error) {
+                console.error('Login error:', error);
+                errorEl.textContent = 'Terjadi kesalahan koneksi! Periksa API URL.';
+                errorEl.style.display = 'block';
+            }
+        }
+
+        // Logout
+        function handleLogout() {
+            if (confirm('Yakin ingin logout?')) {
+                localStorage.removeItem('adminToken');
+                localStorage.removeItem('adminUsername');
+                showLogin();
+            }
+        }
+
+        // Show/Hide Pages
+        function showDashboard() {
+            document.getElementById('loginPage').classList.add('hidden');
+            document.getElementById('dashboardPage').classList.remove('hidden');
+            document.getElementById('adminName').textContent = localStorage.getItem('adminUsername') || 'Admin';
+            updateTime();
+        }
+
+        function showLogin() {
+            document.getElementById('loginPage').classList.remove('hidden');
+            document.getElementById('dashboardPage').classList.add('hidden');
+        }
+
+        // Load Transactions
+        async function loadTransactions() {
+            try {
+                const response = await fetch(`${API_BASE_URL}/api_get_transactions.php`);
+                const result = await response.json();
+
+                if (result.success) {
+                    allTransactions = result.data || [];
+                    displayTransactions();
+                    updateStats();
+                } else {
+                    showError('Gagal memuat transaksi!');
+                }
+            } catch (error) {
+                console.error('Load error:', error);
+                showError('Gagal memuat data. Periksa koneksi API.');
+            }
+        }
+
+        // Display Transactions
+        function displayTransactions() {
+            const tbody = document.getElementById('transactionsBody');
+
+            let filtered = allTransactions;
+            if (currentFilter !== 'all') {
+                filtered = allTransactions.filter(tx => tx.status === currentFilter);
+            }
+
+            if (!filtered || filtered.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="8" class="empty-state">
+                            <div class="empty-state-icon">📭</div>
+                            <div>Belum ada transaksi ${currentFilter !== 'all' ? currentFilter : ''}</div>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(tx => `
+                <tr>
+                    <td><strong>${tx.transaction_id}</strong></td>
+                    <td>${tx.game_name}</td>
+                    <td>${tx.item_name}</td>
+                    <td>${tx.whatsapp}</td>
+                    <td><strong>${tx.price}</strong></td>
+                    <td><span class="status-badge status-${tx.status}">${tx.status}</span></td>
+                    <td>${tx.created_at}</td>
+                    <td>
+                        <div class="action-buttons">
+                            <button class="btn btn-view" onclick="viewTransaction('${tx.transaction_id}')">
+                                👁️ Lihat
+                            </button>
+                            ${tx.status === 'pending' ? `
+                                <button class="btn btn-approve" onclick="updateStatus('${tx.transaction_id}', 'success')">
+                                    ✅ Approve
+                                </button>
+                                <button class="btn btn-reject" onclick="updateStatus('${tx.transaction_id}', 'failed')">
+                                    ❌ Reject
+                                </button>
+                            ` : ''}
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // Update Stats
+        function updateStats() {
+            const total = allTransactions.length;
+            const pending = allTransactions.filter(tx => tx.status === 'pending').length;
+            const success = allTransactions.filter(tx => tx.status === 'success').length;
+            const failed = allTransactions.filter(tx => tx.status === 'failed').length;
+
+            document.getElementById('totalTransactions').textContent = total;
+            document.getElementById('pendingCount').textContent = pending;
+            document.getElementById('successCount').textContent = success;
+            document.getElementById('failedCount').textContent = failed;
+        }
+
+        // Filter Transactions
+        function filterTransactions(status) {
+            currentFilter = status;
+
+            // Update button states
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            displayTransactions();
+        }
+
+        // Update Status
+        async function updateStatus(transactionId, status) {
+            const statusText = status === 'success' ? 'APPROVE' : 'REJECT';
+            if (!confirm(`Yakin ingin ${statusText} transaksi ${transactionId}?`)) {
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/api_update_status.php`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ transaction_id: transactionId, status })
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    alert(`✅ Status berhasil diupdate menjadi ${status}!`);
+                    loadTransactions();
+                } else {
+                    alert(`❌ ${result.message || 'Gagal update status!'}`);
+                }
+            } catch (error) {
+                console.error('Update error:', error);
+                alert('❌ Terjadi kesalahan!');
+            }
+        }
+
+        // View Transaction Detail
+        function viewTransaction(transactionId) {
+            const tx = allTransactions.find(t => t.transaction_id === transactionId);
+            if (!tx) return;
+
+            const content = `
+                <div class="detail-row">
+                    <span class="detail-label">Transaction ID:</span>
+                    <span class="detail-value"><strong>${tx.transaction_id}</strong></span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Game:</span>
+                    <span class="detail-value">${tx.game_name}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Item:</span>
+                    <span class="detail-value">${tx.item_name}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">User ID:</span>
+                    <span class="detail-value">${tx.user_id || '-'}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Zone ID:</span>
+                    <span class="detail-value">${tx.zone_id || '-'}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">WhatsApp:</span>
+                    <span class="detail-value">${tx.whatsapp}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Payment Method:</span>
+                    <span class="detail-value">${tx.payment_method}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Payment Number:</span>
+                    <span class="detail-value">${tx.payment_number}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Harga:</span>
+                    <span class="detail-value"><strong>${tx.price}</strong></span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Status:</span>
+                    <span class="detail-value"><span class="status-badge status-${tx.status}">${tx.status}</span></span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Tanggal:</span>
+                    <span class="detail-value">${tx.created_at}</span>
+                </div>
+                ${tx.proof_image ? `
+                    <div style="margin-top: 1.5rem;">
+                        <strong>Bukti Transfer:</strong><br>
+                        <img src="${tx.proof_image}" class="proof-image" alt="Bukti Transfer">
+                    </div>
+                ` : '<p style="margin-top: 1rem; color: #999;">Tidak ada bukti transfer</p>'}
+            `;
+
+            document.getElementById('modalContent').innerHTML = content;
+            document.getElementById('modalOverlay').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('modalOverlay').classList.remove('active');
+        }
+
+        function showError(message) {
+            document.getElementById('transactionsBody').innerHTML = `
+                <tr>
+                    <td colspan="8" style="text-align: center; color: #ef4444; padding: 3rem;">
+                        ❌ ${message}
+                    </td>
+                </tr>
+            `;
+        }
+
+        // Enter key login
+        document.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter' && !document.getElementById('loginPage').classList.contains('hidden')) {
+                handleLogin();
+            }
+        });
+
+        // Auto-refresh every 30 seconds
+        setInterval(() => {
+            if (!document.getElementById('dashboardPage').classList.contains('hidden')) {
+                loadTransactions();
+            }
+        }, 30000);
+
+        // Check login on load
+        window.addEventListener('load', function() {
+            const token = localStorage.getItem('adminToken');
+            if (token) {
+                showDashboard();
+                loadTransactions();
+            } else {
+                showLogin();
+            }
+        });
+    </script>
+</body>
+</html>

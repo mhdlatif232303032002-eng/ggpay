@@ -1,0 +1,284 @@
+
+════════════════════════════════════════════════════════════════════════════
+                      📦 PANDUAN UPLOAD KE HOSTING
+════════════════════════════════════════════════════════════════════════════
+
+STEP-BY-STEP TUTORIAL
+
+═══════════════════════════════════════════════════════════════════════════
+STEP 1: UPLOAD FILES VIA CPANEL FILE MANAGER
+═══════════════════════════════════════════════════════════════════════════
+
+1. Login ke cPanel hosting Anda
+   URL: https://your-domain.com/cpanel
+   Masukkan username & password hosting
+
+2. Klik "File Manager" di cPanel
+
+3. Masuk ke folder "public_html"
+
+4. Upload files dengan struktur berikut:
+
+   public_html/
+   │
+   ├── index.html                    ← Upload file ini ke root
+   │
+   ├── admin/                        ← Buat folder "admin"
+   │   └── index.html                ← Upload admin index.html ke folder admin
+   │
+   └── api/                          ← Buat folder "api"
+       ├── config.php                ← Upload semua 6 file PHP ke folder api
+       ├── api_login.php
+       ├── api_save_transaction.php
+       ├── api_get_transactions.php
+       ├── api_update_status.php
+       └── create_admin.php
+
+CARA UPLOAD:
+- Klik "Upload" di File Manager
+- Pilih files yang mau diupload
+- Tunggu sampai selesai
+- Atau bisa ZIP folder lalu extract di File Manager
+
+═══════════════════════════════════════════════════════════════════════════
+STEP 2: SETUP DATABASE
+═══════════════════════════════════════════════════════════════════════════
+
+1. Kembali ke cPanel Dashboard
+
+2. Klik "MySQL Databases"
+
+3. Buat Database Baru:
+   - Database Name: ggpay_db
+   - Klik "Create Database"
+
+4. Buat Database User:
+   - Username: ggpay_user (atau nama lain)
+   - Password: (buat password kuat)
+   - Klik "Create User"
+
+5. Tambahkan User ke Database:
+   - Pilih user yang baru dibuat
+   - Pilih database ggpay_db
+   - Centang "ALL PRIVILEGES"
+   - Klik "Make Changes"
+
+6. CATAT KREDENSIAL:
+   ✍️ DB Host: localhost
+   ✍️ DB Name: ggpay_db
+   ✍️ DB User: (username yang tadi dibuat)
+   ✍️ DB Pass: (password yang tadi dibuat)
+
+7. Import Database:
+   - Klik "phpMyAdmin" di cPanel
+   - Pilih database "ggpay_db"
+   - Klik tab "Import"
+   - Pilih file "database.sql"
+   - Klik "Go"
+   - Tunggu sampai selesai
+
+═══════════════════════════════════════════════════════════════════════════
+STEP 3: CONFIGURE DATABASE CONNECTION
+═══════════════════════════════════════════════════════════════════════════
+
+1. Kembali ke File Manager
+
+2. Masuk ke folder: public_html/api/
+
+3. Klik kanan file "config.php" → Edit
+
+4. Ganti baris berikut dengan kredensial database Anda:
+
+   SEBELUM:
+   define('DB_HOST', 'localhost');
+   define('DB_USER', 'root');
+   define('DB_PASS', '');
+   define('DB_NAME', 'ggpay_db');
+
+   SESUDAH:
+   define('DB_HOST', 'localhost');
+   define('DB_USER', 'ggpay_user');           ← Username database Anda
+   define('DB_PASS', 'password_anda_disini'); ← Password database Anda
+   define('DB_NAME', 'ggpay_db');
+
+5. Klik "Save Changes"
+
+═══════════════════════════════════════════════════════════════════════════
+STEP 4: CREATE ADMIN USER
+═══════════════════════════════════════════════════════════════════════════
+
+1. Buka browser, akses:
+   https://your-domain.com/api/create_admin.php
+
+2. Anda akan melihat pesan:
+   ✅ Admin user berhasil dibuat!
+
+   📋 Kredensial Admin:
+   Username: ggpay0109
+   Password: jakartapusat213
+
+3. CATAT kredensial ini!
+
+4. PENTING: Hapus file create_admin.php setelah selesai!
+   - Kembali ke File Manager
+   - Masuk ke public_html/api/
+   - Hapus file "create_admin.php"
+
+═══════════════════════════════════════════════════════════════════════════
+STEP 5: UPDATE API URLS
+═══════════════════════════════════════════════════════════════════════════
+
+A. Update Customer Website
+
+1. File Manager → public_html/index.html
+2. Klik kanan → Edit
+3. Cari baris (sekitar baris 2000-an):
+   const API_BASE_URL = 'https://www.your-domain.com/api';
+
+4. Ganti dengan domain Anda:
+   const API_BASE_URL = 'https://www.ggpay.com/api';
+   (Sesuaikan dengan domain Anda!)
+
+5. Save Changes
+
+B. Update Admin Panel
+
+1. File Manager → public_html/admin/index.html
+2. Klik kanan → Edit
+3. Cari baris (sekitar baris 200-an):
+   const API_BASE_URL = 'https://www.your-domain.com/api';
+
+4. Ganti dengan domain Anda:
+   const API_BASE_URL = 'https://www.ggpay.com/api';
+
+5. Save Changes
+
+═══════════════════════════════════════════════════════════════════════════
+STEP 6: TEST WEBSITE
+═══════════════════════════════════════════════════════════════════════════
+
+A. Test Customer Website
+
+1. Buka: https://your-domain.com
+2. Pastikan website muncul dengan benar
+3. Test order sekali:
+   - Pilih game (contoh: Mobile Legends)
+   - Masukkan User ID & Zone ID dummy (123, 456)
+   - Pilih nominal diamond
+   - Klik "Pesan Sekarang"
+   - Pilih metode pembayaran
+   - Masukkan WhatsApp
+   - Upload gambar dummy
+   - Klik "Konfirmasi Pembayaran"
+4. Jika muncul "Pesanan Berhasil" → Website Customer OK!
+
+B. Test Admin Panel
+
+1. Buka: https://your-domain.com/admin
+2. Login dengan:
+   Username: ggpay0109
+   Password: jakartapusat213
+3. Pastikan dashboard muncul
+4. Cek apakah transaksi test tadi muncul di tabel
+5. Test update status transaksi:
+   - Klik tombol "Approve" atau "Reject"
+   - Konfirmasi
+   - Cek apakah status berubah
+6. Jika semua berfungsi → Admin Panel OK!
+
+C. Test API Endpoints (Optional)
+
+Buka browser dan akses:
+https://your-domain.com/api/api_get_transactions.php
+
+Harusnya muncul JSON response seperti:
+{
+  "success": true,
+  "data": [...],
+  "total": 1
+}
+
+Jika muncul JSON → API OK!
+
+═══════════════════════════════════════════════════════════════════════════
+TROUBLESHOOTING
+═══════════════════════════════════════════════════════════════════════════
+
+❌ ERROR: "Connection failed"
+   ✅ SOLUSI:
+   - Cek file api/config.php
+   - Pastikan DB_USER, DB_PASS, DB_NAME benar
+   - Test koneksi database di phpMyAdmin
+
+❌ ERROR: "Login gagal" di Admin Panel
+   ✅ SOLUSI:
+   - Akses https://your-domain.com/api/create_admin.php
+   - Atau manual insert ke database via phpMyAdmin
+
+❌ ERROR: Data tidak muncul di Admin Panel
+   ✅ SOLUSI:
+   - Cek API URL di file admin/index.html sudah benar
+   - Buka browser console (tekan F12) untuk lihat error
+   - Pastikan https:// (SSL) aktif
+
+❌ ERROR: 404 Not Found di API
+   ✅ SOLUSI:
+   - Pastikan folder "api" ada di public_html
+   - Pastikan file PHP sudah diupload semua
+   - Cek .htaccess tidak memblock akses
+
+❌ WEBSITE: Blank / Tidak muncul
+   ✅ SOLUSI:
+   - Cek file index.html ada di public_html
+   - Buka browser console (F12) lihat error
+   - Clear browser cache (Ctrl+F5)
+
+═══════════════════════════════════════════════════════════════════════════
+TIPS KEAMANAN TAMBAHAN
+═══════════════════════════════════════════════════════════════════════════
+
+1. ✅ Ganti Nama Folder Admin
+   - Rename folder "admin" jadi nama random
+   - Contoh: "dashboard-panel-2026"
+   - Lebih aman dari hacker
+
+2. ✅ Aktifkan SSL (HTTPS)
+   - Di cPanel → SSL/TLS
+   - Install Let's Encrypt (gratis)
+   - Force HTTPS di .htaccess
+
+3. ✅ Backup Database Rutin
+   - cPanel → Backup
+   - Download backup setiap minggu
+   - Simpan di tempat aman
+
+4. ✅ Update Password Admin
+   - Ganti password default
+   - Gunakan password kuat (min 12 karakter)
+
+5. ✅ Monitor Aktivitas
+   - Cek database tabel "activity_logs"
+   - Lihat siapa login & kapan
+
+═══════════════════════════════════════════════════════════════════════════
+SELESAI! 🎉
+═══════════════════════════════════════════════════════════════════════════
+
+Sistem Anda sekarang sudah LIVE dan bisa digunakan!
+
+📱 Customer Order: https://your-domain.com
+🔐 Admin Panel: https://your-domain.com/admin
+
+Login Admin:
+Username: ggpay0109
+Password: jakartapusat213
+
+JANGAN LUPA:
+✅ Hapus file create_admin.php
+✅ Ganti password admin
+✅ Backup database
+✅ Test semua fitur
+
+Selamat berbisnis! 🚀
+
+════════════════════════════════════════════════════════════════════════════
